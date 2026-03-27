@@ -32,8 +32,8 @@
 #include <string.h>
 #include "main.h"
 
-#include "stm32g0xx.h"
-#include "stm32g0xx_hal.h"
+#include "stm32u3xx.h"
+#include "stm32u3xx_hal.h"
 
 /* USER CODE BEGIN INCLUDE */
 

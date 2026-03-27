@@ -23,7 +23,7 @@
 / Additional user header to be used
 /-----------------------------------------------------------------------------*/
 #include "main.h"
-#include "stm32g0xx_hal.h"
+#include "stm32u3xx_hal.h"
 #include "usbh_core.h"
 #include "usbh_msc.h"
 /* Handle for USB Host */
