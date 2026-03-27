@@ -23,6 +23,8 @@
 /* USER CODE BEGIN Includes */
 #include "app_fatfs.h"
 #include "usb_host.h"
+#include "ff.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -46,6 +48,15 @@ HCD_HandleTypeDef hhcd_USB_DRD_FS;
 
 /* USER CODE BEGIN PV */
 
+extern ApplicationTypeDef Appli_state;
+
+FIL fp; //file handle
+FATFS fatfs; //structure with file system information
+char text[]="test";//text which will be written into file
+char name[]="test.txt";//name of the file
+char text2[100];//buffer for data read from file
+uint32_t ret;//return variable 
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -57,6 +68,40 @@ static void MX_GPIO_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+void userFunction(void)
+{
+  if (Appli_state == APPLICATION_READY)
+  {
+    /*open or create file for writing*/
+    if (f_open(&fp, name, FA_CREATE_ALWAYS | FA_WRITE) != FR_OK)
+    {
+      while (1)
+        ;
+    }
+
+    /*write data into flashdisk*/
+    if (f_write(&fp, text, strlen(text), (UINT*)&ret) != FR_OK)
+    {
+      while (1)
+        ;
+    }
+    f_close(&fp);
+    /*open file for reading*/
+    if (f_open(&fp, name, FA_READ) != FR_OK)
+    {
+      while (1)
+        ;
+    }
+    /*red data from flash*/
+    if (f_read(&fp, text2, 100, (UINT*)&ret) != FR_OK)
+    {
+      while (1)
+        ;
+    }
+    f_close(&fp);
+  }
+}
 
 /* USER CODE END 0 */
 
@@ -94,6 +139,11 @@ int main(void)
     Error_Handler();
   }
   MX_USB_Host_Init();
+
+  if ( f_mount( &fatfs,"" ,0) != FR_OK ) 
+  {
+
+  }
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -101,6 +151,7 @@ int main(void)
   while (1)
   {
 	  MX_USB_Host_Process();
+    userFunction();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
