@@ -34,7 +34,7 @@
 
 /* USER CODE END PV */
 
-HCD_HandleTypeDef hhcd_USB_DRD_FS;
+extern HCD_HandleTypeDef hhcd_USB_DRD_FS;
 void Error_Handler(void);
 
 /* USER CODE BEGIN 0 */
@@ -56,60 +56,6 @@ USBH_StatusTypeDef USBH_Get_USB_Status(HAL_StatusTypeDef hal_status);
 /*******************************************************************************
                        LL Driver Callbacks (HCD -> USB Host Library)
 *******************************************************************************/
-/* MSP Init */
-
-void HAL_HCD_MspInit(HCD_HandleTypeDef* hcdHandle)
-{
-  RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
-  if(hcdHandle->Instance==USB_DRD_FS)
-  {
-  /* USER CODE BEGIN USB_DRD_FS_MspInit 0 */
-
-  /* USER CODE END USB_DRD_FS_MspInit 0 */
-
-  /** Initializes the peripherals clocks
-  */
-    PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_USB;
-    PeriphClkInit.UsbClockSelection = RCC_USBCLKSOURCE_PLL;
-    if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
-    {
-      Error_Handler();
-    }
-
-    /* Peripheral clock enable */
-    __HAL_RCC_USB_CLK_ENABLE();
-
-    /* Enable VDDUSB */
-    if(__HAL_RCC_PWR_IS_CLK_DISABLED())
-    {
-      __HAL_RCC_PWR_CLK_ENABLE();
-      HAL_PWREx_EnableVddUSB();
-      __HAL_RCC_PWR_CLK_DISABLE();
-    }
-    else
-    {
-      HAL_PWREx_EnableVddUSB();
-    }
-  /* USER CODE BEGIN USB_DRD_FS_MspInit 1 */
-
-  /* USER CODE END USB_DRD_FS_MspInit 1 */
-  }
-}
-
-void HAL_HCD_MspDeInit(HCD_HandleTypeDef* hcdHandle)
-{
-  if(hcdHandle->Instance==USB_DRD_FS)
-  {
-  /* USER CODE BEGIN USB_DRD_FS_MspDeInit 0 */
-
-  /* USER CODE END USB_DRD_FS_MspDeInit 0 */
-    /* Disable Peripheral clock */
-    __HAL_RCC_USB_CLK_DISABLE();
-  /* USER CODE BEGIN USB_DRD_FS_MspDeInit 1 */
-
-  /* USER CODE END USB_DRD_FS_MspDeInit 1 */
-  }
-}
 
 /**
   * @brief  SOF callback.
